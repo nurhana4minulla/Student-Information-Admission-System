@@ -1,0 +1,46 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    padding-top: 80px;
+}
+.admin-header {
+    background-color: #A40404;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+.admin-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.admin-header .user-info {
+    display: flex;
+    align-items: center;
+}
+.admin-header .user-info span {
+    margin-right: 1.5rem;
+}
+.admin-header .user-info a {
+    color: #fff;
+    text-decoration: none;
+    background-color: #8c0303;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+.admin-header .user-info a:hover {
+    background-color: #6a0202;
+}

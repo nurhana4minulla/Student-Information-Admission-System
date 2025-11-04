@@ -1,0 +1,619 @@
+/* General Body and Container Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f6; /* Light gray base */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #A40404; /* Deep red underline */
+}
+
+.header h1 {
+    color: #A40404; /* Deep red */
+    font-size: 1.8em;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Step Indicator Removed */
+
+/* Form Section Styles */
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 30px; /* NEW: Adds space between cards */
+    /* Opacity, transition, and transform removed */
+}
+
+/* fieldset.active RULE REMOVED */
+
+legend {
+    font-size: 1.5em;
+    color: #A40404; /* Deep red */
+    margin-bottom: 25px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    display: block;
+    width: 100%;
+}
+
+.form-section {
+    background-color: #f9f9f9; /* Gray accent background */
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #eee;
+}
+
+.form-section h3 {
+    color: #A40404;
+    font-size: 1.2em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1; /* Spans all columns */
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group input[type="date"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus {
+    border-color: #A40404; /* Deep red on focus */
+    box-shadow: 0 0 0 3px rgba(164, 4, 4, 0.2);
+    outline: none;
+}
+
+/* Required field indicator */
+.required {
+    color: #A40404;
+    margin-left: 3px;
+    font-weight: bold;
+}
+
+/* Radio and Checkbox Styling */
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"], .checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+    appearance: none; /* Hide default radio/checkbox */
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px; /* Square for checkboxes, adjust for radios */
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.radio-group input[type="radio"] {
+    border-radius: 50%; /* Round for radios */
+}
+
+.radio-group input[type="radio"]::before, .checkbox-group input[type="checkbox"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.2s ease-in-out;
+    background-color: #A40404; /* Deep red fill */
+}
+
+.checkbox-group input[type="checkbox"]::before {
+    border-radius: 2px; /* Square fill for checkboxes */
+}
+
+/* This new rule targets the div we just added */
+.checkbox-align-group {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Adds a nice space between the box and the text */
+}
+
+/* This stops the label from having extra space at the bottom */
+.checkbox-align-group label {
+    margin-bottom: 0;
+}
+
+.radio-group input[type="radio"]:checked, .checkbox-group input[type="checkbox"]:checked {
+    border-color: #A40404;
+}
+
+.radio-group input[type="radio"]:checked::before, .checkbox-group input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+.radio-group input[type="radio"]:focus, .checkbox-group input[type="checkbox"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(164, 4, 4, 0.2);
+}
+
+/* Other ethnicity/disability text input */
+#ethnicityOtherText, #disabilityOtherText {
+    margin-top: 10px;
+    width: calc(100% - 20px);
+}
+
+/* Toggle Switch Styles */
+.toggle-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 80px;
+    height: 34px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    user-select: none; /* Prevent text selection */
+}
+
+.toggle-switch-checkbox {
+    display: none;
+}
+
+.toggle-switch-label {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    border-radius: 34px;
+}
+
+.toggle-switch-inner {
+    display: block;
+    width: 200%;
+    margin-left: -100%;
+    transition: margin 0.3s ease-in 0s;
+}
+
+.toggle-switch-inner::before,
+.toggle-switch-inner::after {
+    display: block;
+    float: left;
+    width: 50%;
+    height: 30px;
+    padding: 0;
+    line-height: 30px;
+    font-size: 14px;
+    color: white;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.toggle-switch-inner::before {
+    content: "YES";
+    padding-left: 10px;
+    background-color: #A40404; /* Deep red for YES */
+    color: #fff;
+}
+
+.toggle-switch-inner::after {
+    content: "NO";
+    padding-right: 10px;
+    background-color: #bbb; /* Gray for NO */
+    color: #fff;
+    text-align: right;
+}
+
+.toggle-switch-switch {
+    display: block;
+    width: 24px;
+    margin: 3px; /* Smaller margin to fit 34px height */
+    background: #fff;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 48px; /* Positioned to the right for 'NO' */
+    border: 2px solid #ccc;
+    border-radius: 34px;
+    transition: all 0.3s ease-in 0s;
+}
+
+.toggle-switch-checkbox:checked + .toggle-switch-label .toggle-switch-inner {
+    margin-left: 0;
+}
+
+.toggle-switch-checkbox:checked + .toggle-switch-label .toggle-switch-switch {
+    right: 0; /* Move to left for 'YES' */
+    border-color: #A40404;
+}
+
+/* Toggle text (Yes/No) next to the switch for better clarity */
+.toggle-group .toggle-text {
+    font-size: 0.9em;
+    color: #777;
+    margin-left: 5px; /* Adjust spacing */
+    position: absolute; /* Position relative to .toggle-group if parent is relative */
+    top: 35px; /* Below the switch */
+}
+
+.toggle-group .toggle-text.yes {
+    left: 0;
+    color: #A40404; /* Red for Yes */
+    display: none; /* Hide by default, show when checked */
+}
+
+.toggle-group .toggle-text.no {
+    right: 0;
+    color: #777; /* Gray for No */
+    display: block; /* Show by default, hide when checked */
+}
+
+.toggle-switch-checkbox:checked ~ .toggle-text.yes {
+    display: block;
+}
+
+.toggle-switch-checkbox:checked ~ .toggle-text.no {
+    display: none;
+}
+
+
+/* File Upload (Signature) Styling */
+.upload-group input[type="file"] {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.upload-group input[type="file"]::file-selector-button {
+    background-color: #A40404;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.upload-group input[type="file"]::file-selector-button:hover {
+    background-color: #8c0303; /* Darker red on hover */
+}
+
+.signature-preview {
+    margin-top: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fcfcfc;
+    overflow: hidden;
+    position: relative;
+}
+
+.signature-preview img {
+    max-width: 100%;
+    max-height: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+.signature-preview::before {
+    content: "No signature uploaded";
+    color: #aaa;
+    font-style: italic;
+    position: absolute;
+}
+.signature-preview:has(img)::before {
+    content: none;
+}
+
+
+/* Form Navigation Buttons */
+.form-navigation {
+    display: flex;
+    justify-content: flex-end; /* Align submit button to the right */
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.form-navigation button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.submit-btn {
+    background-color: #A40404; /* Deep red */
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(164, 4, 4, 0.2);
+}
+
+.back-btn {
+    background-color: #6c757d; /* Gray for back button */
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.2);
+}
+
+.submit-btn:hover {
+    background-color: #8c0303; /* Darker red on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(164, 4, 4, 0.3);
+}
+
+.back-btn:hover {
+    background-color: #5a6268; /* Darker gray on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(108, 117, 125, 0.3);
+}
+
+.submit-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Modal for Terms and Conditions */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+    justify-content: center;
+    align-items: center;
+    animation: fadeInModal 0.3s ease-in-out;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    width: 80%;
+    max-width: 700px;
+    position: relative;
+    max-height: 80vh; /* Limit height */
+    overflow-y: auto; /* Scrollable content */
+    animation: slideInFromTop 0.4s ease-out;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+.modal-content h2 {
+    color: #A40404;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.modal-content p:last-of-type {
+    margin-bottom: 25px;
+}
+
+.close-button, .modal-close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #A40404;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-close-btn {
+    position: static; /* Not absolutely positioned like the X */
+    display: block; /* Takes full width */
+    width: fit-content;
+    margin: 20px auto 0;
+    background-color: #A40404;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.modal-close-btn:hover {
+    background-color: #8c0303;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-navigation button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .toggle-switch {
+        width: 70px; /* Slightly smaller toggle */
+        height: 30px;
+    }
+    .toggle-switch-inner::before,
+    .toggle-switch-inner::after {
+        font-size: 12px;
+        line-height: 26px; /* Adjust line-height */
+    }
+    .toggle-switch-switch {
+        width: 20px;
+        margin: 2px;
+        right: 42px;
+    }
+    .toggle-switch-checkbox:checked + .toggle-switch-label .toggle-switch-switch {
+        right: 2px;
+    }
+    .toggle-group .toggle-text {
+        top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.3em;
+    }
+
+    legend {
+        font-size: 1.3em;
+    }
+    .form-section {
+        padding: 15px;
+    }
+}
